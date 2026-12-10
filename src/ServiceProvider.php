@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace UAMSWeb\Aether\DigitalGovernance;
 
+use Statamic\Facades\Utility;
 use Statamic\Providers\AddonServiceProvider;
 
 /**
@@ -42,6 +43,12 @@ class ServiceProvider extends AddonServiceProvider
      */
     public function bootAddon(): void
     {
-        // Register the add-on's behavior here
+        Utility::extend(function (): void {
+            $utility = Utility::register('content-policy-search');
+            $utility->title('Content policy search');
+            $utility->description('Find published entries containing a configured word or phrase.');
+            $utility->icon('magnifying-glass');
+            $utility->view('aether-digital-governance::policy-search', new PolicySearch);
+        });
     }
 }
