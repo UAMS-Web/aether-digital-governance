@@ -30,10 +30,11 @@ final class PolicySearch
             fn (mixed $value): string => is_string($value) ? trim($value) : '',
             $configured,
         ), fn (string $value): bool => $value !== '')));
-        $selected = $request->query->all()['phrase'] ?? '';
+        $selected = $request->query->all()['phrase'] ?? null;
         $phrase = is_string($selected) && in_array($selected, $phrases, true) ? $selected : '';
 
-        $state = ['phrases' => $phrases, 'phrase' => $phrase, 'error' => null, 'results' => null, 'page' => 1, 'more' => false];
+        $page = max(1, $request->integer('page'));
+        $state = ['phrases' => $phrases, 'phrase' => $phrase, 'error' => null, 'results' => null, 'page' => $page, 'more' => false];
         if ($phrase === '') {
             return $state;
         }
@@ -54,7 +55,6 @@ final class PolicySearch
         }
 
         $perPage = 50;
-        $page = max(1, $request->integer('page', 1));
         $skip = ($page - 1) * $perPage;
         $rows = [];
 
@@ -82,14 +82,14 @@ final class PolicySearch
 
             if (count($rows) === $perPage) {
                 $state['more'] = true;
+                $state['results'] = $rows;
 
-                break;
+                return $state;
             }
 
             $rows[] = ['title' => $title, 'url' => $url];
         }
 
-        $state['page'] = $page;
         $state['results'] = $rows;
 
         return $state;
@@ -114,12 +114,12 @@ final class PolicySearch
 
         // Bard can split a visible sentence into several inline text nodes when a word is formatted.
         if (in_array($value['type'] ?? null, ['paragraph', 'heading'], true) && is_array($value['content'] ?? null)) {
-            $text = '';
-            foreach ($value['content'] as $node) {
-                $text .= is_array($node) && is_string($node['text'] ?? null) ? $node['text'] : ' ';
-            }
+            $pieces = array_map(
+                fn (mixed $node): string => is_array($node) && is_string($node['text'] ?? null) ? $node['text'] : ' ',
+                $value['content'],
+            );
 
-            return mb_stripos($text, $phrase) !== false;
+            return mb_stripos(implode('', $pieces), $phrase) !== false;
         }
 
         return array_any($value, fn ($child, $key): bool => ! in_array($key, ['attrs', 'marks', 'type', 'id', 'enabled'], true) && $this->matches($child, $phrase));
