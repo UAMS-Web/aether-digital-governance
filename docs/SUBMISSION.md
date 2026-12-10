@@ -1,6 +1,6 @@
 # Packagist and Marketplace submission checklist
 
-The real-world steps between a finished add-on and a listing on Packagist and the Statamic Marketplace. Copy this page into the add-on, strike the steps that do not apply, and record each step's outcome and date in the add-on's issue, not here.
+The real-world steps between a finished add-on and a listing on Packagist and the Statamic Marketplace. Record each step's outcome and date in the add-on's issue.
 
 Each step is marked **Person** when it needs someone with an account, or **Repo** when it is a change in the repository.
 

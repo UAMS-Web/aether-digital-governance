@@ -26,22 +26,22 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 
 ---
 
-## 2026-10-14: Started from the add-on template (repository setup)
+## 2026-06-23: Use the site search index for content policies (#1)
 
-**Decision.** This repository started from `UAMS-Web/statamic-addon-template`. It starts with the template's copy of the synced files, which gets no updates until the repository is added to the sync in `UAMS-Web/uams-claude-skills`. It has no `LICENSE`, and `composer.json` has no `license` field.
+**Decision.** Search published entries for configured words, phrases or patterns in the Control Panel using the default local search index.
 
-**Why.** The template is itself a sync target (`UAMS-Web/uams-claude-skills#466`), so "Use this template" copies what its last sync left, and the first sync of the new repository brings those copies up to date. The license waits on the general decision from UAMS legal in `UAMS-Web/uams-statamic#261`.
+**Why.** Editors can find wording that needs review using an index the site already maintains.
 
-**Rejected.** Copying a license from an existing add-on: legal has not decided which license applies.
+**Rejected.** A separate crawler or a full governance platform would duplicate the index and add tools outside the scope of policy search.
 
-**Companion.** `UAMS-Web/uams-statamic#261`.
+**Companion.** [Issue #1](https://github.com/UAMS-Web/aether-digital-governance/issues/1).
 
-## 2026-12-05: A template repository skips the wiki currency check (#134)
+## 2026-12-10: Start the digital governance package (#2)
 
-**Decision.** `publish-wiki.yml` runs `check-wiki-current.mjs` before publishing, except where `github.event.repository.is_template` is true.
+**Decision.** Build Aether Digital Governance as an independent Statamic add-on using revision `541fc6d` of the UAMS package template.
 
-**Why.** The template's `docs/wiki/` pages are skeletons that hold placeholder text on purpose, so the check would fail every publish there. A generated repository is not a template, so its copy of the workflow runs the check with no edit. If the field were ever absent from the event, the check would run, which fails the publish and leaves the wiki as it was.
+**Why.** The add-on can be installed and tested separately from the host website.
 
-**Rejected.** A condition on the repository name: a rename of the template's name through a generated repository's files could carry the skip into it. Filling in the skeletons so that they pass: the placeholder text is what an add-on replaces. Removing the step from the template's copy: the add-ons would not inherit it.
+**Rejected.** Starting with a new build and test setup would duplicate the shared tooling.
 
-**Companion.** `UAMS-Web/statamic-addon-template#134`.
+**Companion.** [Issue #2](https://github.com/UAMS-Web/aether-digital-governance/issues/2).

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use UAMSWeb\AddonTemplate\ServiceProvider;
+use UAMSWeb\Aether\DigitalGovernance\ServiceProvider;
 
 /**
  * `composer.json` registers the add-on's service provider for Laravel package
@@ -21,4 +21,13 @@ it('lists its service provider in composer.json so the host discovers it', funct
 
     // Expect the provider among the discovered providers
     expect($manifest['extra']['laravel']['providers'])->toContain(ServiceProvider::class);
+});
+
+it('declares the package identity used by Composer and Statamic', function (): void {
+    /** @var array{name: string, autoload: array{'psr-4': array<string, string>}, extra: array{statamic: array{name: string}}} $manifest */
+    $manifest = json_decode((string) file_get_contents(__DIR__.'/../../composer.json'), true, flags: JSON_THROW_ON_ERROR);
+
+    expect($manifest['name'])->toBe('uams-web/aether-digital-governance')
+        ->and($manifest['autoload']['psr-4'])->toBe(['UAMSWeb\Aether\DigitalGovernance\\' => 'src/'])
+        ->and($manifest['extra']['statamic']['name'])->toBe('Aether Digital Governance');
 });

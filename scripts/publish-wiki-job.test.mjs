@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { parse } from 'yaml'
 
 // publish-wiki.yml runs the `github-wiki` skill's currency check before it replaces the wiki
-// (UAMS-Web/statamic-addon-template#134). The pieces that would silently stop it are the step
+// (https://api.github.com/repositories/1419332289/issues/134). The pieces that would silently stop it are the step
 // moving after the publish step, the checkout losing the tags, the release name leaving `env`,
 // and the condition skipping an add-on as well as the template.
 const WORKFLOW = parse(readFileSync(join(import.meta.dirname, '..', '.github', 'workflows', 'publish-wiki.yml'), 'utf8'))
