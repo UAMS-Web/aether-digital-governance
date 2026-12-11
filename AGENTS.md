@@ -47,7 +47,7 @@ Skills: [`code-quality`](.claude/skills/code-quality/SKILL.md), [`decision-log`]
 
 ## About this repository
 
-A Statamic add-on (`uams-web/aether-digital-governance`, namespace `UAMSWeb\Aether\DigitalGovernance`). The planned Control Panel tool will help editors find published entries that match configured words, phrases or patterns using the existing search index. It is a Composer library with no `artisan`, `.env`, database or front end of its own; a host application boots it through `extra.laravel.providers`. The `statamic-package-conventions` skill covers what that changes.
+A Statamic add-on (`uams-web/aether-digital-governance`, namespace `UAMSWeb\Aether\DigitalGovernance`). The Control Panel tool helps editors find published entries that match configured literal words and phrases using a dedicated policy search index. It is a Composer library with no `artisan`, `.env`, database or front end of its own; a host application boots it through `extra.laravel.providers`. The `statamic-package-conventions` skill covers what that changes.
 
 ### Commands
 

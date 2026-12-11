@@ -1,6 +1,6 @@
 # Aether Digital Governance
 
-The planned Control Panel tool will help editors find published entries that match configured words, phrases or patterns using the existing search index. The current package registers with Statamic. The feature is tracked in [issue #1](https://github.com/UAMS-Web/aether-digital-governance/issues/1).
+Find published entries that contain a configured word or phrase. Editors can open each match in the Statamic Control Panel.
 
 ## Requirements
 
@@ -13,6 +13,17 @@ For local development, [connect the checkout to a Statamic host](docs/DEVELOPMEN
 ```bash
 composer require uams-web/aether-digital-governance:@dev
 ```
+
+## Search for a phrase
+
+1. Run `php artisan vendor:publish --tag=aether-digital-governance-config` in the host.
+2. Set `'phrases' => ['contact the office', 'old department name']` in `config/aether-digital-governance.php`.
+3. Build the dedicated policy index with `php please search:update aether_policy`. The add-on registers this index when phrases are configured. It works with any driver for the site's public search.
+4. Grant editors the **Access Content policy search utility** permission. Open **Utilities > Content policy search**, select a phrase and choose **Search**.
+
+The policy index covers titles, page blocks, article text, intros and excerpts, descriptions, and profile biographies. The `search_fields` list in the add-on configuration controls which entry fields are searched. Rebuild the policy index after changing that list.
+
+The search matches literal text within an indexed value, ignoring capitalization. Results include only published entries the current editor can view. The utility shows up to 50 matches per page.
 
 ## Development
 

@@ -45,3 +45,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Starting with a new build and test setup would duplicate the shared tooling.
 
 **Companion.** [Issue #2](https://github.com/UAMS-Web/aether-digital-governance/issues/2).
+
+## 2026-12-10: Use a dedicated index for policy phrases (#1)
+
+**Decision.** Use Statamic's local driver with a separate `aether_policy` index. Search published titles, page blocks, article text, summaries, descriptions, and biographies. Each editor sees only entries they have permission to view.
+
+**Why.** The UAMS public index now uses Loupe and covers titles and page blocks. The policy tool needs other editorial fields and must be able to find every literal match among entries the editor can view.
+
+**Rejected.** The public index's field list and hit limit suit public discovery. Changing either for policy search would change the public search behavior.
+
+**Companion.** [Issue #1](https://github.com/UAMS-Web/aether-digital-governance/issues/1) and the [UAMS public index configuration](https://github.com/UAMS-Web/uams-statamic/blob/9a08fd24b01d145be694a9e11e94a483c7c981d4/config/statamic/search.php).
