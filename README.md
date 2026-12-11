@@ -8,6 +8,12 @@ PHP 8.4 or later and Statamic 6.35 or later.
 
 ## Installation
 
+Install the add-on from your Statamic project:
+
+```bash
+composer require uams-web/aether-digital-governance
+```
+
 For local development, [connect the checkout to a Statamic host](docs/DEVELOPMENT.md) and require its development version from that host:
 
 ```bash
