@@ -1,25 +1,3 @@
-**[Home](Home.md)**
-
-**Getting started**
-
-- [Installation (README)](https://github.com/UAMS-Web/statamic-addon-template#installation)
-- [Walkthrough](Walkthrough.md)
-
-**Guides**
-
-- [Task guide](Task-guide.md)
-
-**Troubleshooting**
-
-- [Troubleshooting](Troubleshooting.md)
-
-**Reference**
-
-- [Reference](Reference.md)
-- [README](https://github.com/UAMS-Web/statamic-addon-template#readme)
-
-**Project**
-
+- [Home](Home.md)
 - [Project](Project.md)
-- [Report a problem](https://github.com/UAMS-Web/statamic-addon-template/issues)
-- [Releases](https://github.com/UAMS-Web/statamic-addon-template/releases)
+- [Installation](https://github.com/UAMS-Web/aether-digital-governance#installation)
