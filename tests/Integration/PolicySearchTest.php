@@ -18,6 +18,7 @@ use Statamic\Facades\Stache;
 use Statamic\Facades\Utility;
 use Statamic\Stache\Stores\Store;
 use UAMSWeb\Aether\DigitalGovernance\PolicySearch;
+use UAMSWeb\Aether\DigitalGovernance\ServiceProvider;
 
 it('offers only distinct nonempty configured phrases before a search', function (): void {
     Config::set('aether-digital-governance.phrases', [' A phrase ', '', 'A phrase', '0', false, []]);
@@ -41,11 +42,30 @@ it('does not search for unconfigured or malformed input', function (mixed $input
 it('reports an unavailable index rather than an empty result', function (): void {
     Config::set('aether-digital-governance.phrases', ['0']);
     Config::set('statamic.search.drivers.local.path', sys_get_temp_dir().'/'.uniqid('missing-index-', true));
+    new ServiceProvider(app())->bootAddon();
 
     $state = (new PolicySearch)(Request::create('/', 'GET', ['phrase' => '0']));
 
     expect($state['error'])->toContain('unavailable')
+        ->toContain('php please search:update aether_policy')
         ->and($state['results'])->toBeNull();
+});
+
+it('configures a separate local index when policy phrases are set', function (): void {
+    $policyConfig = 'statamic.search.indexes.aether_policy';
+    expect(Config::get($policyConfig))->toBeNull();
+
+    $publicConfig = ['driver' => 'null', 'fields' => ['title'], 'searchables' => ['collection:pages']];
+    Config::set('statamic.search.indexes.default', $publicConfig);
+    Config::set('aether-digital-governance.phrases', ['old office']);
+    Config::set('aether-digital-governance.search_fields', ['title', 'about']);
+    new ServiceProvider(app())->bootAddon();
+
+    expect(Config::get($policyConfig))->toBe([
+        'driver' => 'local',
+        'fields' => ['title', 'about'],
+        'searchables' => ['collection:*'],
+    ])->and(Config::get('statamic.search.indexes.default'))->toBe($publicConfig);
 });
 
 /**
@@ -64,6 +84,8 @@ function withPolicySearchStore(Closure $check): void
             $store->directory($directory.'/collections');
         }
         Config::set('statamic.search.drivers.local.path', $directory);
+        Config::set('aether-digital-governance.phrases', ['old office']);
+        new ServiceProvider(app())->bootAddon();
 
         $collection = Collection::make('policy_articles');
         $collection->saveQuietly();
@@ -75,7 +97,6 @@ function withPolicySearchStore(Closure $check): void
 
 it('checks live publication and access for every match before paging the local index', function (): void {
     withPolicySearchStore(function (string $directory, EntryCollection $collection): void {
-        Config::set('aether-digital-governance.phrases', ['old office']);
         $fields = ['body' => 'Old <b>office</b>'];
         $documents = [0 => $fields, 'entry::removed' => $fields];
         $expectedTitles = [];
@@ -112,7 +133,7 @@ it('checks live publication and access for every match before paging the local i
 
             return $ability === 'view' && $entry instanceof Entry && $entry->value('title') !== 'Article 1';
         });
-        File::put($directory.'/default.json', json_encode($documents, JSON_THROW_ON_ERROR));
+        File::put($directory.'/aether_policy.json', json_encode($documents, JSON_THROW_ON_ERROR));
 
         $search = new PolicySearch;
         $first = $search(Request::create('/', 'GET', ['phrase' => 'old office']));
@@ -153,9 +174,9 @@ it('registers a visible utility with setup instructions when there are no phrase
         ->and($html)->not->toContain('role="alert"');
 });
 
-it('explains when the default search index uses a different driver', function (): void {
+it('explains when the policy index uses a different driver', function (): void {
     Config::set('aether-digital-governance.phrases', ['old office']);
-    Config::set('statamic.search.indexes.default.driver', 'null');
+    Config::set('statamic.search.indexes.aether_policy.driver', 'null');
 
     $state = (new PolicySearch)(Request::create('/', 'GET', ['phrase' => 'old office']));
 
@@ -165,15 +186,14 @@ it('explains when the default search index uses a different driver', function ()
 
 it('distinguishes an unreadable index from a valid index with no matches', function (): void {
     withPolicySearchStore(function (string $directory): void {
-        Config::set('aether-digital-governance.phrases', ['old office']);
         $search = new PolicySearch;
         $request = Request::create('/', 'GET', ['phrase' => 'old office']);
-        File::put($directory.'/default.json', 'null');
+        File::put($directory.'/aether_policy.json', 'null');
         $unreadable = $search($request);
-        File::put($directory.'/default.json', '{}');
+        File::put($directory.'/aether_policy.json', '{}');
         $empty = $search($request);
 
-        expect($unreadable['error'])->toContain('Rebuild the index')
+        expect($unreadable['error'])->toContain('Rebuild the aether_policy index')
             ->and($unreadable['results'])->toBeNull()
             ->and($empty['error'])->toBeNull()
             ->and($empty['results'])->toBe([]);
@@ -210,7 +230,7 @@ it('matches displayed rich text and excludes editor settings and markup', functi
         $search = new PolicySearch;
 
         foreach ($visible + $hidden as $phrase => $body) {
-            File::put($directory.'/default.json', json_encode(['entry::'.$id => ['body' => $body]], JSON_THROW_ON_ERROR));
+            File::put($directory.'/aether_policy.json', json_encode(['entry::'.$id => ['body' => $body]], JSON_THROW_ON_ERROR));
             $results = $search(Request::create('/', 'GET', ['phrase' => $phrase]))['results'];
 
             expect(array_column($results ?? [], 'title'))->toBe(array_key_exists($phrase, $visible) ? ['Instructions'] : [], $phrase);

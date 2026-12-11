@@ -14,6 +14,8 @@ use Statamic\Facades\Search;
 use Statamic\Facades\Stache;
 use Statamic\Facades\User;
 use Tests\TestCase;
+use UAMSWeb\Aether\DigitalGovernance\PolicySearch;
+use UAMSWeb\Aether\DigitalGovernance\ServiceProvider;
 
 /** Runs the installed add-on's utility in the host with an isolated content store and local index. */
 final class HostPolicySearchTest extends TestCase
@@ -29,9 +31,10 @@ final class HostPolicySearchTest extends TestCase
             config([
                 'aether-digital-governance.phrases' => [$phrase],
                 'statamic.search.drivers.local.path' => $directory.'/index',
-                'statamic.search.indexes.default' => ['driver' => 'local', 'fields' => ['title', 'description'], 'searchables' => ['collection:policy_articles', 'collection:other_articles']],
+                'statamic.search.indexes.default' => ['driver' => 'null', 'fields' => ['title'], 'searchables' => ['collection:policy_articles']],
                 'queue.default' => 'sync',
             ]);
+            new ServiceProvider($this->app)->bootAddon();
 
             $collection = Collection::make('policy_articles');
             $collection->saveQuietly();
@@ -52,7 +55,9 @@ final class HostPolicySearchTest extends TestCase
             $privateCollection = Collection::make('other_articles');
             $privateCollection->saveQuietly();
             Entry::make()->collection($privateCollection)->slug('other')->data(['title' => 'Other collection', 'description' => 'old office'])->published(true)->saveQuietly();
-            Search::index('default')->update();
+            Entry::make()->collection($collection)->slug('seo-only')
+                ->data(['title' => 'SEO only', 'seo_description' => 'old office'])->published(true)->saveQuietly();
+            Search::index(PolicySearch::INDEX)->update();
 
             Role::path($directory.'/roles.yaml');
             Role::make()->handle('policy_reviewer')->title('Policy reviewer')
@@ -71,13 +76,14 @@ final class HostPolicySearchTest extends TestCase
                         && ! str_contains($html, 'Near miss')
                         && ! str_contains($html, 'Other collection')
                         && ! str_contains($html, 'Metadata only')
-                        && ! str_contains($html, 'Disabled text')));
+                        && ! str_contains($html, 'Disabled text')
+                        && ! str_contains($html, 'SEO only')));
 
             // The first page fills at 50. The next three authorized matches must remain reachable.
             for ($number = 1; $number <= 50; $number++) {
                 Entry::make()->collection($collection)->slug('extra-'.$number)->data(['title' => 'Old office '.$number])->published(true)->saveQuietly();
             }
-            Search::index('default')->update();
+            Search::index(PolicySearch::INDEX)->update();
 
             $this->get(cp_route('utilities.content-policy-search', ['phrase' => $phrase]))->assertOk()
                 ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page

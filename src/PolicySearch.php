@@ -15,9 +15,11 @@ use Statamic\Facades\Search;
 use Statamic\Search\Comb\Index;
 use Statamic\Search\IndexNotFoundException;
 
-/** Builds the results for the content policy utility from Statamic's local index. */
+/** Builds the results for the content policy utility from its dedicated local index. */
 final class PolicySearch
 {
+    public const string INDEX = 'aether_policy';
+
     /**
      * Read only the configured phrases and entries the signed-in editor may view.
      *
@@ -40,18 +42,18 @@ final class PolicySearch
         }
 
         try {
-            $index = Search::index('default');
+            $index = Search::index(self::INDEX);
             if (! $index instanceof Index) {
-                return array_merge($state, ['error' => 'Policy search requires the local driver for the default index.']);
+                return array_merge($state, ['error' => 'Policy search requires the local driver for the aether_policy index.']);
             }
 
             $json = $index->raw();
             $documents = is_string($json) ? json_decode($json, true, flags: JSON_THROW_ON_ERROR) : null;
             if (! is_array($documents)) {
-                return array_merge($state, ['error' => 'The default search index could not be read. Rebuild the index and try again.']);
+                return array_merge($state, ['error' => 'The policy search index could not be read. Rebuild the aether_policy index and try again.']);
             }
         } catch (IndexNotFoundException|InvalidArgumentException|JsonException) {
-            return array_merge($state, ['error' => 'The default search index is unavailable. Check its configuration and build the index.']);
+            return array_merge($state, ['error' => 'The policy search index is unavailable. Run php please search:update aether_policy and try again.']);
         }
 
         $perPage = 50;

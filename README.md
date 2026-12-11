@@ -18,8 +18,10 @@ composer require uams-web/aether-digital-governance:@dev
 
 1. Run `php artisan vendor:publish --tag=aether-digital-governance-config` in the host.
 2. Set `'phrases' => ['contact the office', 'old department name']` in `config/aether-digital-governance.php`.
-3. Build the site's local `default` index with `php please search:update default`. Its configured fields determine which text can match.
+3. Build the dedicated policy index with `php please search:update aether_policy`. The add-on registers this index when phrases are configured. It works with any driver for the site's public search.
 4. Grant editors the **Access Content policy search utility** permission. Open **Utilities > Content policy search**, select a phrase and choose **Search**.
+
+The policy index covers titles, page blocks, article text, intros and excerpts, descriptions, and profile biographies. The `search_fields` list in the add-on configuration controls which entry fields are searched. Rebuild the policy index after changing that list.
 
 The search matches literal text within an indexed value, ignoring capitalization. Results include only published entries the current editor can view. The utility shows up to 50 matches per page.
 
