@@ -38,13 +38,7 @@ abstract class TestCase extends AddonTestCase
     #[\Override]
     protected function getPackageProviders($app)
     {
-        // Point Statamic's add-on manifest at this worker's file, if any
-        $manifest = self::addonsCachePath($_SERVER['TEST_TOKEN'] ?? null);
-        if ($manifest !== null) {
-            $_SERVER['STATAMIC_ADDONS_CACHE'] = $manifest;
-        }
-
-        return parent::getPackageProviders($app);
+return parent::getPackageProviders($app);
     }
 
     /**
