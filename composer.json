@@ -102,7 +102,7 @@
             "@php scripts/check-slowest-class.php --report=junit-parallel.xml --band=parallel"
         ],
         "test:scripts": [
-            "node scripts/check-no-emoji.mjs",
+            "node .claude/skills/writing-comments/scripts/check-no-emoji.mjs",
             "node scripts/check-decision-log-order.mjs",
             "npm run test:scripts"
         ],
