@@ -4,7 +4,7 @@ Find published entries that contain a configured word or phrase. Editors can ope
 
 ## Requirements
 
-PHP 8.4 or later and Statamic 6.35 or later.
+PHP 8.4 or later and Statamic 6.43.2 or later.
 
 ## Installation
 

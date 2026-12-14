@@ -55,3 +55,33 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** The public index's field list and hit limit suit public discovery. Changing either for policy search would change the public search behavior.
 
 **Companion.** [Issue #1](https://github.com/UAMS-Web/aether-digital-governance/issues/1) and the [UAMS public index configuration](https://github.com/UAMS-Web/uams-statamic/blob/9a08fd24b01d145be694a9e11e94a483c7c981d4/config/statamic/search.php).
+
+## 2026-12-14: Keep CI on Linux only (#17)
+
+**Decision.** No job of this add-on gets a Windows or macOS leg.
+
+**Why.** `src/` has no platform branch or path handling, and Statamic owns the file handling. Revisit if `src/` starts reading or writing paths itself, or a Windows or macOS user reports a defect the tests missed.
+
+**Rejected.** A Windows leg for `pest`, or Windows and macOS legs: each makes a pull request wait on a slower leg with no platform behavior of its own to test.
+
+**Companion.** [Issue #17](https://github.com/UAMS-Web/aether-digital-governance/issues/17).
+
+## 2026-12-14: Raise the `statamic/cms` floor to `^6.43.2` (#22)
+
+**Decision.** `composer.json` requires `statamic/cms` `^6.43.2`, as every repository does.
+
+**Why.** The releases below 6.43.2 are not tested.
+
+**Rejected.** Keeping `^6.35`, which allows releases nothing here runs.
+
+**Companion.** [Issue #22](https://github.com/UAMS-Web/aether-digital-governance/issues/22).
+
+## 2026-12-14: Hold `statamic/cms` at 6.43.x (#23)
+
+**Decision.** `composer.lock` pins `statamic/cms` `v6.43.2`, and `config.audit.ignore` names the three advisories that affect it.
+
+**Why.** The hold on UAMS-Web/uams-statamic#1523, for Statamic Forms 2 in 6.44, applies to this add-on. Revisit when the hold lifts.
+
+**Rejected.** Keeping `v6.44.3`, which is outside the hold.
+
+**Companion.** [Issue #23](https://github.com/UAMS-Web/aether-digital-governance/issues/23).
