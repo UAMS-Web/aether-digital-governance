@@ -23,7 +23,7 @@ final class PolicySearch
     /**
      * Read only the configured phrases and entries the signed-in editor may view.
      *
-     * @return array{phrases: list<string>, phrase: string, error: ?string, results: ?list<array{title: string, url: string}>, page: int, more: bool}
+     * @return array{phrases: list<string>, phrase: string, error: ?string, results: ?list<array{title: string, url: string, collection: string, site: string}>, page: int, more: bool}
      */
     public function __invoke(Request $request): array
     {
@@ -89,7 +89,12 @@ final class PolicySearch
                 return $state;
             }
 
-            $rows[] = ['title' => $title, 'url' => $url];
+            $rows[] = [
+                'title' => $title,
+                'url' => $url,
+                'collection' => $entry->collection()->title(),
+                'site' => $entry->site()->name(),
+            ];
         }
 
         $state['results'] = $rows;

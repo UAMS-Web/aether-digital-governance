@@ -147,6 +147,8 @@ it('checks live publication and access for every match before paging the local i
             ->and($first['more'])->toBeTrue()
             ->and($last['more'])->toBeFalse()
             ->and($last['results'][0]['url'] ?? null)->toBe($entry->editUrl())
+            ->and($last['results'][0]['collection'] ?? null)->toBe($collection->title())
+            ->and($last['results'][0]['site'] ?? null)->toBe($entry->site()->name())
             ->and(array_column($first['results'] ?? [], 'title'))->toBe(array_slice($expectedTitles, 0, 50))
             ->and(array_column($last['results'] ?? [], 'title'))->toBe(['Article 56']);
     });
