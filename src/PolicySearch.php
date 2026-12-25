@@ -95,7 +95,11 @@ final class PolicySearch
             $collection = $entry->collection();
             /** @var Site $site */
             $site = $entry->site();
-            $rows[] = ['title' => $title, 'url' => $url, 'collection' => $collection->title(), 'site' => $site->name()];
+            /** @var string $collectionTitle */
+            $collectionTitle = $collection->title();
+            /** @var string $siteName */
+            $siteName = $site->name();
+            $rows[] = ['title' => $title, 'url' => $url, 'collection' => $collectionTitle, 'site' => $siteName];
         }
 
         $state['results'] = $rows;

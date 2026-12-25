@@ -7,7 +7,7 @@ use Illuminate\Contracts\View\Factory as ViewFactory;
 /**
  * Render the utility view for one state of the page.
  *
- * @param  array<string, mixed>  $state  Values that replace the defaults of a configured, unsearched page.
+ * @param  array<array-key, mixed>  $state  Values that replace the defaults of a configured, unsearched page.
  */
 function renderPolicySearchView(array $state): string
 {
@@ -19,7 +19,7 @@ function renderPolicySearchView(array $state): string
     return app(ViewFactory::class)->make($view, array_merge($defaults, $state))->render();
 }
 
-it('opens every state with a header naming the utility', /** @param array<string, mixed> $state */ function (array $state): void {
+it('opens every state with a header naming the utility', function (array $state): void {
     expect(renderPolicySearchView($state))
         ->toContain('<ui-header title="Content Policy Search" icon="magnifying-glass">')
         ->toContain('Find published entries containing a configured word or phrase.');
