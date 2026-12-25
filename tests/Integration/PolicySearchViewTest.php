@@ -7,7 +7,7 @@ use Illuminate\Contracts\View\Factory as ViewFactory;
 /**
  * Render the utility view for one state of the page.
  *
- * @param  array<array-key, mixed>  $state  Values that replace the defaults of a configured, unsearched page.
+ * @param  array<array-key, mixed>  $state  Values that replace the defaults of a configured page before any search.
  */
 function renderPolicySearchView(array $state): string
 {
