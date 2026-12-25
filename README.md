@@ -31,6 +31,14 @@ The policy index covers titles, page blocks, article text, intros and excerpts, 
 
 The search matches literal text within an indexed value, ignoring capitalization. Results include only published entries the current editor can view. The utility shows up to 50 matches per page.
 
+The page is built from Control Panel components and follows light and dark mode. It has a header with the utility's name and description, and a different message for each state:
+
+- **Not configured**: no phrases are set. The page says so and names the config file a developer or site administrator edits.
+- **Ready**: a labeled phrase selector and a **Search** button.
+- **Results**: a table with each entry's title (linked to its edit page), collection and site, a count for the page, and **Previous page** and **Next page** links when there is more than one page.
+- **No matches**: the phrase was found in no published entry the editor can view; the message suggests rebuilding the policy index.
+- **Index problem**: the policy index is missing or unreadable, shown as an alert that says what to run.
+
 ## Development
 
 Run `composer install`, then `npm ci`. Run `composer ci` and `npm run test:scripts` to check the package. The [submission checklist](docs/SUBMISSION.md) covers release and publication.
