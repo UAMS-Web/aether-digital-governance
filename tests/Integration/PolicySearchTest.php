@@ -158,7 +158,7 @@ it('registers a visible utility with setup instructions when there are no phrase
     $utility = Utility::findBySlug('content-policy-search');
     $this->assertInstanceOf(ControlPanelUtility::class, $utility);
 
-    expect($utility->title())->toBe('Content policy search')
+    expect($utility->title())->toBe('Content Policy Search')
         ->and($utility->description())->toContain('published entries')
         ->and($utility->icon())->toContain('<svg');
 
