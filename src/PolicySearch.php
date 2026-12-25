@@ -9,11 +9,13 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Gate;
 use InvalidArgumentException;
 use JsonException;
+use Statamic\Entries\Collection as EntryCollection;
 use Statamic\Entries\Entry as StatamicEntry;
 use Statamic\Facades\Entry;
 use Statamic\Facades\Search;
 use Statamic\Search\Comb\Index;
 use Statamic\Search\IndexNotFoundException;
+use Statamic\Sites\Site;
 
 /** Builds the results for the content policy utility from its dedicated local index. */
 final class PolicySearch
@@ -89,12 +91,11 @@ final class PolicySearch
                 return $state;
             }
 
-            $rows[] = [
-                'title' => $title,
-                'url' => $url,
-                'collection' => $entry->collection()->title(),
-                'site' => $entry->site()->name(),
-            ];
+            /** @var EntryCollection $collection Statamic leaves the return types of `collection()` and `site()` open. */
+            $collection = $entry->collection();
+            /** @var Site $site */
+            $site = $entry->site();
+            $rows[] = ['title' => $title, 'url' => $url, 'collection' => $collection->title(), 'site' => $site->name()];
         }
 
         $state['results'] = $rows;

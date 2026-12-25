@@ -13,10 +13,13 @@ function renderPolicySearchView(array $state): string
 {
     $defaults = ['phrases' => ['old office', 'legacy form'], 'phrase' => '', 'error' => null, 'results' => null, 'page' => 1, 'more' => false];
 
-    return app(ViewFactory::class)->make('aether-digital-governance::policy-search', array_merge($defaults, $state))->render();
+    /** @var view-string $view */
+    $view = 'aether-digital-governance::policy-search';
+
+    return app(ViewFactory::class)->make($view, array_merge($defaults, $state))->render();
 }
 
-it('opens every state with a header naming the utility', function (array $state): void {
+it('opens every state with a header naming the utility', /** @param array<string, mixed> $state */ function (array $state): void {
     expect(renderPolicySearchView($state))
         ->toContain('<ui-header title="Content Policy Search" icon="magnifying-glass">')
         ->toContain('Find published entries containing a configured word or phrase.');
