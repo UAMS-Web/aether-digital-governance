@@ -9,11 +9,13 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Gate;
 use InvalidArgumentException;
 use JsonException;
+use Statamic\Entries\Collection as EntryCollection;
 use Statamic\Entries\Entry as StatamicEntry;
 use Statamic\Facades\Entry;
 use Statamic\Facades\Search;
 use Statamic\Search\Comb\Index;
 use Statamic\Search\IndexNotFoundException;
+use Statamic\Sites\Site;
 
 /** Builds the results for the content policy utility from its dedicated local index. */
 final class PolicySearch
@@ -23,7 +25,7 @@ final class PolicySearch
     /**
      * Read only the configured phrases and entries the signed-in editor may view.
      *
-     * @return array{phrases: list<string>, phrase: string, error: ?string, results: ?list<array{title: string, url: string}>, page: int, more: bool}
+     * @return array{phrases: list<string>, phrase: string, error: ?string, results: ?list<array{title: string, url: string, collection: string, site: string}>, page: int, more: bool}
      */
     public function __invoke(Request $request): array
     {
@@ -89,7 +91,15 @@ final class PolicySearch
                 return $state;
             }
 
-            $rows[] = ['title' => $title, 'url' => $url];
+            /** @var EntryCollection $collection Statamic leaves the return types of `collection()` and `site()` open. */
+            $collection = $entry->collection();
+            /** @var Site $site */
+            $site = $entry->site();
+            /** @var string $collectionTitle */
+            $collectionTitle = $collection->title();
+            /** @var string $siteName */
+            $siteName = $site->name();
+            $rows[] = ['title' => $title, 'url' => $url, 'collection' => $collectionTitle, 'site' => $siteName];
         }
 
         $state['results'] = $rows;
