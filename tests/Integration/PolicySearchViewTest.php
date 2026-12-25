@@ -16,7 +16,10 @@ function renderPolicySearchView(array $state): string
     /** @var view-string $view */
     $view = 'aether-digital-governance::policy-search';
 
-    return app(ViewFactory::class)->make($view, array_merge($defaults, $state))->render();
+    $html = app(ViewFactory::class)->make($view, array_merge($defaults, $state))->render();
+
+    // A browser collapses runs of whitespace, so compare the text the way it is read.
+    return (string) preg_replace('/\s+/', ' ', $html);
 }
 
 it('opens every state with a header naming the utility', function (array $state): void {
