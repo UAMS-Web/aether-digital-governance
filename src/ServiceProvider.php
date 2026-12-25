@@ -54,7 +54,7 @@ class ServiceProvider extends AddonServiceProvider
 
         Utility::extend(function (): void {
             $utility = Utility::register('content-policy-search');
-            $utility->title('Content policy search');
+            $utility->title('Content Policy Search');
             $utility->description('Find published entries containing a configured word or phrase.');
             $utility->icon('magnifying-glass');
             $utility->view('aether-digital-governance::policy-search', new PolicySearch);
